@@ -120,3 +120,58 @@ When revealing spatial contents via `LOOK` or `EXAMINE`, the engine only reveals
 Because the discovery of hidden objects represents actual gameplay progress, the `revealedHiddenEntities` state is tracked as runtime progress and will be serialized with the game-state save files, rather than being part of the static scene authoring data.
 
 
+
+## Subscenes: Activating Close-Up Modal Views, Virtual Spatial Nodes, and Item Scaling
+
+In the Scanline Engine, _**Subscenes**_ provide a way to create detailed, close-up inspections of specific areas or objects (like looking inside a drawer, a computer terminal, or a tabletop). They function both as UI modal views and as structural nodes within the engine's semantic spatial hierarchy.
+Here is a comprehensive guide to understanding and configuring Subscenes.
+
+### 1. Activating Close-Up Modal Views
+
+A Subscene is a trigger component that overlays a zoomed-in perspective of specific objects over the main gameplay scene.
+
+ * Activation: A Subscene is activated either by clicking on the designated TriggerBox with the mouse or by typing the `EXAMINE <Name>` command in the parser.
+ * Visual Behavior: When active, the main scene is visually darkened or blurred in the background, drawing the player's focus entirely to the close-up objects.
+ * Player Restrictions: While a Subscene is open, standard player movement is blocked.
+ * Exiting: To close the modal view and return to the main scene, the player simply clicks anywhere outside the boundaries of the objects contained within the active Subscene group.
+
+### 2. Managing Virtual Spatial Nodes and Nesting
+
+Subscenes act as **virtual spatial nodes** within the engine's raw spatial hierarchy. This means you can nest objects or even other Subscenes inside them.
+
+**Direct vs. Indirect Nesting & Activation Depth**
+When a Subscene is activated, the engine only enables objects that are directly (first-level) nested inside it.
+
+ * If Subscene A contains Subscene B, opening Subscene A will activate the TriggerBox for Subscene B so the player can see it.
+ * However, the actual contents inside Subscene B remain inactive until the player explicitly opens Subscene B.
+
+> Note: While the legacy `targetGroupId` method for activating objects is supported, the spatial hierarchy is now the engine's single source of truth for Subscene contents.
+
+3. Parser Visibility and Actionability
+
+The text parser handles objects inside Subscenes with a strict distinction between **visibility** (semantic knowledge) and **actionability** (physical access).
+
+ * Semantic Visibility: Titled objects inside an inactive (closed) Subscene remain part of the semantic world model. The parser knows they exist and can recognize player commands directed at them.
+ * Restricted Actions: Even though the parser knows about the objects, being disabled inside a closed Subscene prevents direct interactions. Commands like TAKE, PUT, or USE will fail until the Subscene is actually opened.
+ * Auto-Open Attempts: If a player issues a command (like LOOK, TAKE, OPEN) targeting an object inside a closed Subscene, the parser will first silently attempt to open the Subscene using the same access rules as EXAMINE. If it cannot be opened, the player receives a standard failure message and the action aborts.
+ * Distance Checks: When a Subscene is active, PUT and DROP commands aimed at targets inside the Subscene bypass the standard world-distance checks. If the storage target is inside the currently active Subscene, the player is considered close enough to interact with it, regardless of their avatar's distance from the object in the main scene.
+
+### 4. Handling Subscene-Specific Item Scaling (itemScale)
+
+When transitioning items from the main scene (or the player's inventory) into a close-up Subscene, objects naturally need to appear larger to match the zoomed-in perspective. This is managed by the Subscene's itemScale property.
+
+    Runtime Scaling: itemScale is an optional runtime multiplier applied to any entity with an Item component that is placed inside the active Subscene
+
+.
+Placement and Animation Math: When an item is placed or dropped onto a Surface within an active Subscene, the item is immediately added to the Subscene's runtime set and inherits the itemScale multiplier
+. This happens before the engine calculates the placement fit or the drop animation, ensuring that capacity limits and visual flights look completely natural in the close-up view
+.
+Drop Prioritization: When a player uses a generic DROP command without specifying a target, an active Subscene will automatically prioritize dropping the item onto a Surface within that Subscene over main-scene floors or walkboxes
+
+    .
+
+5. Automatic State Management (Switch Auto-Reset)
+To prevent logical desynchronization between a close-up view and the main room, Subscenes enforce a strict auto-reset rule for nested Switch components (like doors, covers, or latches).
+If a Switch object is manipulated inside an active Subscene, it will automatically reset to State 1 (Closed) and play its closing sound effect (sound_1) the moment the player exits the Subscene
+. This guarantees that a container cannot remain "open" in the close-up view while simultaneously appearing "closed" on the main scene's background sprite.
+
