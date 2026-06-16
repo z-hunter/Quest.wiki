@@ -1,4 +1,4 @@
-For developers navigating the architecture, the Scanline Engine delegates its logic into specialized subsystems. Here is a high-level guide to the `src/` directory:
+<img width="211" height="231" alt="manual" src="https://github.com/user-attachments/assets/e85630b7-0161-4466-bc9e-c952e0797df2" /> For developers navigating the architecture, the Scanline Engine delegates its logic into specialized subsystems. Here is a high-level guide to the `src/` directory:
 
 - `src/mechanics/`: This directory houses the Text Parser and the AI Orchestrator (LLM Integration cascade).  It handles all natural language processing and converts player text into executable execution plans.
 
