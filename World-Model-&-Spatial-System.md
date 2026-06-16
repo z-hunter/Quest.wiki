@@ -1,4 +1,4 @@
-# World Model & Spatial System: Raw vs. Semantic Spatial Projection
+**World Model & Spatial System: Raw vs. Semantic Spatial Projection**
 
 In the Scanline Engine, spatial topology serves two different masters: the rendering geometry and the text parser. To handle this without compromising either, the engine maintains two distinct but related models: the Raw Spatial Hierarchy and the Semantic Spatial Projection .
 Understanding the difference between these two layers is critical for designing scenes, containers, and puzzles that respond naturally to player commands.
