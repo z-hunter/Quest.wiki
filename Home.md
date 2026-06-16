@@ -1,20 +1,17 @@
 Welcome to the Scanline wiki!
 
-[About Scanline](https://github.com/z-hunter/Quest/wiki/About-Scanline-Engine:-Overview-of-the-hybrid-2.5D-interface-(Point%E2%80%90n%E2%80%90Click---Text-Parser),-retro-CRT-aesthetics,-and-the-AI%E2%80%90driven-Game-Master)
-
 
 *** WORK IN PROGRESS ***
 
 
 ##  1. Introduction & Engine Architecture
 
-    About Scanline Engine: Overview of the hybrid 2.5D interface (Point-n-Click + Text Parser), retro CRT aesthetics, and the AI-driven Game Master
+[About Scanline](https://github.com/z-hunter/Quest/wiki/About-Scanline-Engine:-Overview-of-the-hybrid-2.5D-interface-(Point%E2%80%90n%E2%80%90Click---Text-Parser),-retro-CRT-aesthetics,-and-the-AI%E2%80%90driven-Game-Master): Overview of the hybrid 2.5D interface (Point-n-Click + Text Parser), retro CRT aesthetics, and the AI-driven Game Master.
 
-.
-Tech Stack & Rendering Pipeline: Exploring the React + Vite + TypeScript foundation, HTML5 Canvas rendering, WebGL post-processing, and the Entity-Component System (ECS) architecture
-.
-Installation & Deployment: Setting up the Node.js environment, hosting via web servers, and building native desktop applications using Tauri (Rust)
-.
+[Tech Stack & Rendering Pipeline](https://github.com/z-hunter/Quest/wiki/Tech-Stack-&-Rendering-Pipeline): Exploring the React + Vite + TypeScript foundation, HTML5 Canvas rendering, WebGL post-processing, and the Entity-Component System (ECS) architecture.
+
+
+Installation & Deployment: Setting up the Node.js environment, hosting via web servers, and building native desktop applications using Tauri (Rust).
 Codebase Map: A high-level guide to the src/ directory, covering mechanics, systems, scene, and core
 
     .
