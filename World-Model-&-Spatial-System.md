@@ -62,13 +62,17 @@ To build puzzles and interactive environments, developers can manage this access
 ### 1. Restricting Access: Blockers and Switches
 
 Access to nested spatial descendants can be restricted using specific components that act as semantic barriers.
+
 **The Blocker Component**
+
 A `Blocker` is an always-active semantic barrier. It prevents the player from interacting with objects that are spatially contained within or around it.
 
 **The Switch Component**
+
 A `Switch` acts exactly like a` Blocker`, but its state can be toggled between closed (State 1) and open (State 2). When a `Switch` is closed, it blocks access to its contents; when open, the contents become fully visible and actionable. Even if the object holding the `Switch` component has no `Title` (meaning it is invisible to the parser), it still acts as a logical barrier for its visible descendants.
 
 **Configuring Barriers (`transparent` and `blockedRelation`)**
+
 Both `Blocker` and `Switch` components rely on two main properties to determine how they restrict access:
 
  * `blockedRelation`: Specifies which [spatial relation](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#1-raw-spatial-hierarchy-the-geometric-truth) is being blocked (`in`, `on`, `under`, `behind`, or `none`). For instance, a desk drawer might block in, while a heavy rug might block under. 
@@ -77,12 +81,14 @@ Both `Blocker` and `Switch` components rely on two main properties to determine 
    - Transparent (`transparent: true`): The blocked descendants remain visible for `LOOK` commands, but are excluded from actionability scopes (they cannot be taken, examined, used, or opened). The parser will respond acknowledging the object's presence but stating it cannot be interacted with.
 
 **The `clearlyOpenable` Flag (Switches Only)**
+
 For closed, transparent containers, the engine needs to know how to phrase the rejection when a player tries to interact with the contents. The `clearlyOpenable` flag handles this:
 
  * If `true`, the engine explicitly states the container is closed (e.g., "_The drawer is closed._" or "_You can't reach that while it is inside something closed_.").
  * If `false`, the engine gives a more generic rejection (e.g., "_You can't reach it_.").
 
 ### 2. Discovering Hidden Items (lookable and examinable)
+
 Sometimes you want an object to be completely absent from the parser's world model until the player actively discovers it. Titled objects feature a hidden semantic field that manages this discovery process.
 Directly typing `LOOK <hidden object>` or `EXAMINE <hidden object>` before it is discovered will result in a "not found" response, preventing players from blindly guessing an object's existence. The object must be revealed through its spatial _**anchor**_ (the visible parent object it relates to).
 
