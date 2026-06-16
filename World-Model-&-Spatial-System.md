@@ -42,4 +42,5 @@ This ensures that players can naturally say TAKE BOOK B FROM CABINET or TAKE BOO
 
 The semantic projection also strictly separates visual proximity from actionable storage:
  * Storage Requirements: A spatial relation of in or on does not automatically make an object an interactive container. Storage must be explicitly granted by attaching an `Inventory` or `Surface` component to the object.
+ * For flexible scene creation, you can spatially place objects in the editor by attaching them to any semantically meaningful parent object without a container, but this will result in them only being able to be picked up and/or used in the game, but not placed back.
  * The `near` Relation: The near relation is recognized by the parser for proximity and text grouping, but it is strictly forbidden to be used as a storage slot. The` SceneSpatialValidator` will reject `near` if it is configured inside an _Inventory_ or `Surface` component, because an item cannot be "stored" in the abstract space "near" something.
