@@ -153,10 +153,14 @@ When a Subscene is activated, the engine only enables objects that are directly 
 
 The text parser handles objects inside Subscenes with a strict distinction between **visibility** (semantic knowledge) and **actionability** (physical access).
 
+<img width="463" height="257" alt="subscene1" src="https://github.com/user-attachments/assets/60df7c37-4d39-468b-815f-122369bebfc0" />
+
  * **Semantic Visibility:** Titled objects inside an _inactive_ (closed) Subscene remain part of the semantic world model. The parser knows they exist and can recognize player commands directed at them.
  * **Restricted Actions**: Even though the parser knows about the objects, being `disabled` inside a closed Subscene prevents direct interactions. Commands like `TAKE`, `PUT`, or `USE` will fail until the Subscene is actually opened.
  * **Auto-Open Attempts**: If a player issues a command (like `LOOK`, `TAKE`, `OPEN`) targeting an object inside a closed Subscene, the parser will first silently attempt to open the Subscene using the same access rules as EXAMINE. If it cannot be opened, the player receives a standard failure message and the action aborts.
  * **Distance Checks**: When a Subscene is active, `PUT` and `DROP` commands aimed at targets inside the Subscene bypass the standard world-distance checks. If the storage target is inside the currently active Subscene, the player is considered close enough to interact with it, regardless of their avatar's distance from the object in the main scene.
+
+<img width="463" height="257" alt="subscene2" src="https://github.com/user-attachments/assets/3ac06022-092a-45fe-abc2-d31d64e252ad" />
 
 ### 4. Handling Subscene-Specific Item Scaling (`itemScale`)
 
