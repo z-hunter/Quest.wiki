@@ -23,9 +23,9 @@ Scanline can be packaged as a native desktop application using the [Tauri framew
 * Install the Tauri CLI globally by running npm install -g @tauri-apps/cli.
 
 **Build Commands:**
-* Development Build: Run npm run tauri:dev to smoke-test the desktop wrapper.
-* Production Release: Run npm run tauri:build from the project root.
- This command executes tsc -b && vite build, compiles the src-tauri directory in Rust release mode, and produces the standalone Windows executable (.exe) along with MSI and NSIS installers. The output files will be located in the src-tauri\target\release folder.
+* Development Build: Run `npm run tauri:dev` to smoke-test the desktop wrapper.
+* Production Release: Run `npm run tauri:build` from the project root.
+ This command executes tsc -b && vite build, compiles the src-tauri directory in Rust release mode, and produces the standalone Windows executable (.exe) along with MSI and NSIS installers. The output files will be located in the `src-tauri\target\release` folder.
 
 > Note: Currently, the Rust command layer resolves paths relative to the process working directory. This may require an explicit workspace setup if you intend to use the built-in editor tools within the desktop build.
 
