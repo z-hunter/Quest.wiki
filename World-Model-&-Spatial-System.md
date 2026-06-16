@@ -73,7 +73,7 @@ A `Blocker` is an always-active semantic barrier. It prevents the player from in
 
 A `Switch` acts exactly like a` Blocker`, but its state can be toggled between closed (State 1) and open (State 2). When a `Switch` is closed, it blocks access to its contents; when open, the contents become fully visible and actionable. Even if the object holding the `Switch` component has no `Title` (meaning it is invisible to the parser), it still acts as a logical barrier for its visible descendants.
 
-<img width="920" height="268" alt="blocker" src="https://github.com/user-attachments/assets/5ef712d5-a6db-4a37-a3a1-7a4dfb56cd03" />
+<img width="648" height="214" alt="subscene2" src="https://github.com/user-attachments/assets/35e50504-e91d-413a-93ea-a3c3c6f8f409" />
 
 > Why two types of components if a non-openable Switch is sufficient? They actually serve different functions. The `Switch` component gives the scene object it's attached to the ability to detect mouse clicks and toggle visible scene objects (for example, swapping a closed drawer sprite with an opened one). This is its primary function, while blocking access is secondary, preventing objects from being accessed in closed drawers, cabinets, etc.
 The `Blocker`, on the other hand, is simply a spatial placeholder to restrict access without requiring the extensive functionality provided by the Switch.
@@ -88,7 +88,8 @@ Both `Blocker` and `Switch` components rely on two main properties to determine 
    - Opaque (`transparent: false`): The blocked descendants are completely hidden from the semantic world model and are inaccessible.
    - Transparent (`transparent: true`): The blocked descendants remain visible for `LOOK` commands, but are excluded from actionability scopes (they cannot be taken, examined, used, or opened). The parser will respond acknowledging the object's presence but stating it cannot be interacted with.
 
-<img width="445" height="252" alt="blocker_inv" src="https://github.com/user-attachments/assets/1826dce8-6164-4361-b196-1c1b857dadc9" />
+<img width="445" height="252" alt="blocker_inv" src="https://github.com/user-attachments/assets/360af362-6d5e-4a45-bf38-3406789a91db" />
+
 
 **The `clearlyOpenable` Flag (Switches Only)**
 
