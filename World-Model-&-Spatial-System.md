@@ -1,3 +1,4 @@
+
 ## Raw vs. Semantic Spatial Projection
 
 In the Scanline Engine, _**spatial topology**_ serves two different masters: the rendering geometry and the text parser. To handle this without compromising either, the engine maintains _**two**_ distinct but related models: the Raw Spatial Hierarchy and the Semantic Spatial Projection .
@@ -22,11 +23,16 @@ The projection works by filtering the raw hierarchy using _Semantic Anchors_:
 * **Technical Nodes**: Objects without a `Title` are considered technical or geometric nodes.
 * **Collapsing**: The SceneTextLayer collapses untitled technical nodes in the text model. If an untitled object has titled descendants, those descendants are projected upward and visually attached to the nearest titled ancestor.
 
+<img width="1420" height="311" alt="spatial_1" src="https://github.com/user-attachments/assets/cf840de3-c394-4842-a5b0-bf8ff88e86fe" />
+
+
 **Example**: Imagine a desk (Titled: "Desk") containing a technical surface (Untitled), which in turn holds a key (Titled: "Key").
 *   _Raw Truth_: Key is `on` -> Technical Surface is `in` -> Desk.
 *   _Semantic Projection_: The parser ignores the technical surface. To the player, the Key is simply `in` the Desk.
 
 If the technical surface contained a titled "Drawer", the Drawer would become a new Semantic Anchor, and the Key would be described relative to the Drawer instead of the Desk.
+
+<img width="1417" height="364" alt="spatial_2" src="https://github.com/user-attachments/assets/9ce24539-eb6f-4a47-956b-aa789f66a7cf" />
 
 ### 3. The Anchor-Relative Rule
 
@@ -44,3 +50,5 @@ The semantic projection also strictly separates visual proximity from actionable
  * **Container Requirements**: A spatial relation of in or on does not automatically make an object an interactive storage. Storage must be explicitly granted by attaching an `Inventory` or `Surface` component to the object (container component). Containers allow players and NPCs to store items in them. The type and quantity of items (capacity) are specified in the container settings.
  * Spatial placement without container: For flexible scene creation, you can spatially place objects in the editor by attaching them to any semantically meaningful parent object without a container, but this will result in them only being able to be picked up and/or used in the game, but not placed back.
  * **The `near` Relation**: The near relation is recognized by the parser for proximity and text grouping, but it is strictly forbidden to be used as a storage slot. The` SceneSpatialValidator` will reject `near` if it is configured inside an _Inventory_ or `Surface` component, because an item cannot be "stored" in the abstract space "near" something.
+
+<img width="286" height="436" alt="spatial_container" src="https://github.com/user-attachments/assets/e12f03bf-abbb-4a00-b846-5e916c22e8fe" />
