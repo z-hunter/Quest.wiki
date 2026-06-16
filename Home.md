@@ -15,11 +15,9 @@ Welcome to the Scanline wiki!
 
 [Codebase Map](https://github.com/z-hunter/Quest/wiki/Codebase-Map): A high-level guide to the src/ directory, covering mechanics, systems, scene, and core.
 
-## 2. World Model & Spatial System
+## 2. [World Model & Spatial System](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System) 
 
-    Raw vs. Semantic Spatial Projection: Understanding the difference between strict geometric object placement and the text-facing semantic model
-
-.
+Raw vs. Semantic Spatial Projection: Understanding the difference between strict geometric object placement and the text-facing semantic model.
 Anchor-Relative Rules: How the engine evaluates spatial relations (in, on, under, behind) relative to titled semantic anchors while collapsing untitled technical nodes
 .
 Containers & Storage: Rules for explicitly defining storage using Inventory and Surface components, and why the near relation is restricted
