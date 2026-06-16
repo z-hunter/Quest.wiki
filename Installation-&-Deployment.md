@@ -5,12 +5,12 @@ To run the engine locally for game development:
 
 * Ensure you have Node.js installed.
 * Clone the repository and open the project folder.
-* Run setup.cmd (on Windows). This script will automatically install dependencies and start the local Vite development server .
+* Run _setup.cmd_ (on Windows). This script will automatically install dependencies and start the local Vite development server .
 * The game will open in your default browser at [http://localhost:5173](http://localhost:5173).
 
 ### Hosting via Web Servers
 To publish your game on a web server (such as Nginx or Apache):
-* Run npm run build to build the project for production.
+* Run `npm run build` to build the project for production.
 * This generates a dist directory containing the optimized static files.
 * Upload the contents of the dist directory to your web server's public folder.
 
