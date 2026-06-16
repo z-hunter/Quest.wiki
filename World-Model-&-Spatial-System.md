@@ -11,7 +11,7 @@ Every scene object can have an optional spatial placement defined by two propert
 *   `parentNodeId`: Points to the parent object.
 *   ` relation`: Describes the spatial relationship to the parent.
 
-The engine supports five raw spatial relations: 1. _in_ (inside), 2. _on_ (on top of), 3. _under_ (beneath), 4. _behind_, and 5. _near_ (proximity).
+The engine supports five raw spatial relations: `in` (inside), `on` (on top of), `under` (beneath), `behind`, and `near` (proximity).
 This raw hierarchy is used by the Scene Editor for visual grouping, calculating relative coordinates, and managing point-and-click logic. However, the text parser does not use this raw tree directly. Relying purely on raw geometry would expose ugly implementation details to the player, forcing them to interact with invisible technical nodes like desk_surface or under-chair-slot.
 
 ### 2. Semantic Spatial Projection (The Text-Facing Model)
