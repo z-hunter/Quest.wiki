@@ -32,3 +32,5 @@ A major innovation in Scanline is moving beyond the rigid constraints of old tex
 Importantly, the AI has no direct access to the engine's code and cannot break game logic. Every LLM or Puppet Master decision is converted into a strict, validated Unified Parser DSL plan. This ensures the AI interacts with the world only through permitted system tools (GameSemanticAPI), guaranteeing a safe, secure, and predictable gameplay loop
 
 **Flexible deployment options**: The Scanline Engine can run as a local development server, be hosted as a static web application, or be compiled into a standalone native desktop executable.
+
+![alt](https://github.com/z-hunter/Quest/blob/main/public/assets/scanline_logo.png)
