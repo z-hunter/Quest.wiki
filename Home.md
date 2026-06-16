@@ -11,7 +11,7 @@ Welcome to the Scanline wiki!
 [Tech Stack & Rendering Pipeline](https://github.com/z-hunter/Quest/wiki/Tech-Stack-&-Rendering-Pipeline): Exploring the React + Vite + TypeScript foundation, HTML5 Canvas rendering, WebGL post-processing, and the Entity-Component System (ECS) architecture.
 
 
-[Installation & Deployment](https://github.com/z-hunter/Quest/wiki/Installation,-Deployment-&-Codebase-Map): Setting up the Node.js environment, hosting via web servers, and building native desktop applications using Tauri (Rust).
+[Installation & Deployment](https://github.com/z-hunter/Quest/wiki/Installation-&-Deployment): Setting up the Node.js environment, hosting via web servers, and building native desktop applications using Tauri (Rust).
 
 [Codebase Map](https://github.com/z-hunter/Quest/wiki/Codebase-Map): A high-level guide to the src/ directory, covering mechanics, systems, scene, and core.
 
