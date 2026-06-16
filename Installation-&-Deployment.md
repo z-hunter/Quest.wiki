@@ -20,7 +20,7 @@ To publish your game on a web server (such as Nginx or Apache):
 Scanline can be packaged as a native desktop application using the [Tauri framework](https://en.wikipedia.org/wiki/Tauri_(software_framework)). The desktop wrapper leverages Rust for backend file operations instead of the Node.js development server.
 **Prerequisites**:
 * Install Rust and Cargo.
-* Install the Tauri CLI globally by running npm install -g @tauri-apps/cli.
+* Install the Tauri CLI globally by running `npm install -g @tauri-apps/cli`.
 
 **Build Commands:**
 * Development Build: Run `npm run tauri:dev` to smoke-test the desktop wrapper.
