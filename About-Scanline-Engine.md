@@ -9,7 +9,7 @@ The engine is built around a hybrid control scheme, but developers have the free
 * **Pure Point-and-Click**: Because the engine uses a shared GameSemanticAPI, you can extend the UI's authority over the game world to build games that rely entirely on mouse interactions, eliminating the need for text input altogether.
 * **Hybrid Approach**: Combine both to eliminate "pixel-hunting" while retaining creative natural language input. Routine actions (moving, examining) can be done with the mouse, while creative problem-solving is handled via text.
 
-<img width="889" height="534" alt="scanlone" src="https://github.com/user-attachments/assets/15202426-a541-401f-af04-bbe89785faac" />
+<img width="888" height="267" alt="scanline" src="https://github.com/user-attachments/assets/970a3fc7-cb99-43ad-b13f-08abc2c06753" />
 
 Visually, the game world is built on a 2.5D perspective displacement model. Objects share standard world coordinates (X, Y), but their final screen position is dynamically calculated based on a Parallax factor and the camera's position (VisualPos = RawPos - Camera * (P - 1)).
 This creates a deep, multi-layered parallax effect where background objects move slower than foreground elements, bringing 2D scenes to life.
