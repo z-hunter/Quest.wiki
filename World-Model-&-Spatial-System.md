@@ -12,6 +12,8 @@ Every scene object can have an optional spatial placement defined by two propert
 *   `parentNodeId`: Points to the parent object.
 *   ` relation`: Describes the spatial relationship to the parent.
 
+<img width="457" height="158" alt="spatial" src="https://github.com/user-attachments/assets/ddaa91cc-ecfe-4997-87cf-f92d2d76eaab" />
+
 The engine supports five raw spatial relations: `in` (inside), `on` (on top of), `under` (beneath), `behind`, and `near` (proximity).
 This raw hierarchy is used by the Scene Editor for visual grouping, calculating relative coordinates, and managing point-and-click logic. However, the text parser does not use this raw tree directly. Relying purely on raw geometry would expose ugly implementation details to the player, forcing them to interact with invisible technical nodes like desk_surface or under-chair-slot.
 
@@ -70,6 +72,8 @@ A `Blocker` is an always-active semantic barrier. It prevents the player from in
 **The Switch Component**
 
 A `Switch` acts exactly like a` Blocker`, but its state can be toggled between closed (State 1) and open (State 2). When a `Switch` is closed, it blocks access to its contents; when open, the contents become fully visible and actionable. Even if the object holding the `Switch` component has no `Title` (meaning it is invisible to the parser), it still acts as a logical barrier for its visible descendants.
+
+<img width="920" height="268" alt="blocker" src="https://github.com/user-attachments/assets/5ef712d5-a6db-4a37-a3a1-7a4dfb56cd03" />
 
 **Configuring Barriers (`transparent` and `blockedRelation`)**
 
