@@ -1,5 +1,10 @@
 Welcome to the Scanline wiki!
-Index of Content:
+
+
+
+
+*** WORK IN PROGRESS ***
+
 
 ##  1. Introduction & Engine Architecture (Home)
 
@@ -36,7 +41,9 @@ Subscenes: Activating close-up modal views, managing virtual spatial nodes, and 
 .
 Core Components Overview: Utilizing the strict AnyComponent system to attach modular logic like Shadow, Exit/Entry transitions, and Switch states
 .
-State Event System: Defining mutable states (e.g., open/close, power) and automatically dispatching script events (state:<id>=<value>) upon runtime changes
+State Event System: Defining mutable states (e.g., open/close, power) and automa
+***
+tically dispatching script events (state:<id>=<value>) upon runtime changes
 .
 Correctional vs. Portable Scale: How to use Scene Correctional Scale for editor-only normalization without breaking portable object references
 
