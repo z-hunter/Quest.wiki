@@ -1,6 +1,5 @@
-This guide covers how to set up the Scanline Engine environment, deploy your game, and navigate the core engine source code (src/ directory).
-## 1. Installation & Deployment
 The Scanline Engine offers flexible deployment options: it can run as a local development server, be hosted as a static web application, or be compiled into a standalone native desktop executable.
+
 ### Setting Up the Node.js Environment (Quick Start)
 To run the engine locally for game development:
 
