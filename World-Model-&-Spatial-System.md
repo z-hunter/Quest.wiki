@@ -1,9 +1,9 @@
-# Raw vs. Semantic Spatial Projection
+## # Raw vs. Semantic Spatial Projection
 
 In the Scanline Engine, _**spatial topology**_ serves two different masters: the rendering geometry and the text parser. To handle this without compromising either, the engine maintains _**two**_ distinct but related models: the Raw Spatial Hierarchy and the Semantic Spatial Projection .
 Understanding the difference between these two layers is critical for designing scenes, containers, and puzzles that respond naturally to player commands.
 
-## 1. Raw Spatial Hierarchy (The Geometric Truth)
+### 1. Raw Spatial Hierarchy (The Geometric Truth)
 
 The Raw Spatial Hierarchy represents the strict physical structure and geometric placement of objects in the scene.
 Every scene object can have an optional spatial placement defined by two properties:
@@ -14,7 +14,7 @@ Every scene object can have an optional spatial placement defined by two propert
 The engine supports five raw spatial relations: 1. _in_ (inside), 2. _on_ (on top of), 3. _under_ (beneath), 4. _behind_, and 5. _near_ (proximity).
 This raw hierarchy is used by the Scene Editor for visual grouping, calculating relative coordinates, and managing point-and-click logic. However, the text parser does not use this raw tree directly. Relying purely on raw geometry would expose ugly implementation details to the player, forcing them to interact with invisible technical nodes like desk_surface or under-chair-slot.
 
-## 2. Semantic Spatial Projection (The Text-Facing Model)
+### 2. Semantic Spatial Projection (The Text-Facing Model)
 To provide a natural language experience, the engine dynamically calculates a _Semantic Spatial Projection_ via a read-only system called the `SceneTextLayer`. This is the world model that the text parser, LLM Game Master, and player actually interact with.
 The projection works by filtering the raw hierarchy using _Semantic Anchors_:
 
@@ -28,7 +28,7 @@ The projection works by filtering the raw hierarchy using _Semantic Anchors_:
 
 If the technical surface contained a titled "Drawer", the Drawer would become a new Semantic Anchor, and the Key would be described relative to the Drawer instead of the Desk.
 
-## 3. The Anchor-Relative Rule
+### 3. The Anchor-Relative Rule
 
 Because technical nodes collapse, spatial queries (`LOOK IN`, `TAKE FROM`) evaluate spatial relations relative to the specific anchor being queried. This is known as the _**Anchor-Relative Rule**_.
 The rule dictates that the effective relation of an object is determined by the _first semantic relation on the path from the queried anchor to the descendant_. Internal relations between deeper nested objects are preserved but do not override their relationship to the outer anchor.
@@ -38,7 +38,7 @@ The Classic Example: Assume a Cabinet (Titled) contains Book A (Titled) `in` it,
 
 This ensures that players can naturally say TAKE BOOK B FROM CABINET or TAKE BOOK B FROM BOOK A, and both commands will perfectly resolve the target without confusing the parser.
 
-## 4. Visibility, Storage, and `near`
+### 4. Visibility, Storage, and `near`
 
 The semantic projection also strictly separates visual proximity from actionable storage:
  * Storage Requirements: A spatial relation of in or on does not automatically make an object an interactive container. Storage must be explicitly granted by attaching an `Inventory` or `Surface` component to the object.
