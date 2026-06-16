@@ -16,8 +16,8 @@ To publish your game on a web server (such as Nginx or Apache):
 
 > Note: The integrated Scene Editor and Sprite Editor require a local backend to save JSON files directly to your local disk. These editor features will not work on static web hosting, but the compiled game itself is fully playable once assets are pre-built.
 
-### Building Native Desktop Applications using [Tauri](https://en.wikipedia.org/wiki/Tauri_(software_framework)) (Rust)
-Scanline can be packaged as a native desktop application using the Tauri framework. The desktop wrapper leverages Rust for backend file operations instead of the Node.js development server.
+### Building Native Desktop Applications using Tauri (Rust)
+Scanline can be packaged as a native desktop application using the [Tauri framework](https://en.wikipedia.org/wiki/Tauri_(software_framework)). The desktop wrapper leverages Rust for backend file operations instead of the Node.js development server.
 **Prerequisites**:
 * Install Rust and Cargo.
 * Install the Tauri CLI globally by running npm install -g @tauri-apps/cli.
