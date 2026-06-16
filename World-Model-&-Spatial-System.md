@@ -115,9 +115,11 @@ An examinable object requires closer inspection and will not be revealed by a si
 * **How to reveal**: The player must successfully `EXAMINE` the visible spatial anchor that holds the object. For example, if "audio cables" are hidden behind a "boombox" with the examinable property, the player must `EXAMINE BOOMBOX` to find them.
 
 **First-Level Semantic Reveal Rule**
+
 When revealing spatial contents via `LOOK` or `EXAMINE`, the engine only reveals and describes **first-level direct titled children**. If an anchor contains a titled box, and inside that box is a hidden key, examining the anchor will only reveal the box. Grandchildren or deeply nested hidden items must be discovered by inspecting their immediate titled parent.
 
 **Save/Load Persistence**
+
 Because the discovery of hidden objects represents actual gameplay progress, the `revealedHiddenEntities` state is tracked as runtime progress and will be serialized with the game-state save files, rather than being part of the static scene authoring data.
 
 
