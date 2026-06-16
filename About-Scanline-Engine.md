@@ -1,4 +1,4 @@
-Scanline is a flexible 2.5D game engine. While it was initially inspired by classic 80s third-person adventure games (like early Sierra and LucasArts titles), its modern architecture allows developers to create a wide variety of experiences.
+Scanline is a flexible 2.5D game engine with a retro vibe on the outside and a powerful AI at its core. While it was initially inspired by classic 80s third-person adventure games (like early Sierra and LucasArts titles), its modern architecture allows developers to create a wide variety of experiences.
 
 Whether you want to build a traditional text-parser adventure, a pure Point-and-Click quest, or just a general 2D game with (or without) a retro aesthetic, Scanline provides the underlying tools and API to make it happen.
 
