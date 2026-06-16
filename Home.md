@@ -12,9 +12,8 @@ Welcome to the Scanline wiki!
 
 
 [Installation & Deployment](https://github.com/z-hunter/Quest/wiki/Installation,-Deployment-&-Codebase-Map): Setting up the Node.js environment, hosting via web servers, and building native desktop applications using Tauri (Rust).
-Codebase Map: A high-level guide to the src/ directory, covering mechanics, systems, scene, and core
 
-    .
+[Codebase Map](https://github.com/z-hunter/Quest/wiki/Codebase-Map): A high-level guide to the src/ directory, covering mechanics, systems, scene, and core.
 
 ## 2. World Model & Spatial System
 
