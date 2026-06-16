@@ -75,6 +75,10 @@ A `Switch` acts exactly like a` Blocker`, but its state can be toggled between c
 
 <img width="920" height="268" alt="blocker" src="https://github.com/user-attachments/assets/5ef712d5-a6db-4a37-a3a1-7a4dfb56cd03" />
 
+> Why two types of components if a non-openable Switch is sufficient? They actually serve different functions. The `Switch` component gives the scene object it's attached to the ability to detect mouse clicks and toggle visible scene objects (for example, swapping a closed drawer sprite with an opened one). This is its primary function, while blocking access is secondary, preventing objects from being removed from closed drawers and cabinets.
+The `Blocker`, on the other hand, is simply a spatial placeholder to restrict access without requiring the extensive functionality provided by the Switch.
+
+
 **Configuring Barriers (`transparent` and `blockedRelation`)**
 
 Both `Blocker` and `Switch` components rely on two main properties to determine how they restrict access:
@@ -83,6 +87,8 @@ Both `Blocker` and `Switch` components rely on two main properties to determine 
  * `transparent`: Determines whether the player can still see the blocked objects.
    - Opaque (`transparent: false`): The blocked descendants are completely hidden from the semantic world model and are inaccessible.
    - Transparent (`transparent: true`): The blocked descendants remain visible for `LOOK` commands, but are excluded from actionability scopes (they cannot be taken, examined, used, or opened). The parser will respond acknowledging the object's presence but stating it cannot be interacted with.
+
+<img width="445" height="252" alt="blocker_inv" src="https://github.com/user-attachments/assets/1826dce8-6164-4361-b196-1c1b857dadc9" />
 
 **The `clearlyOpenable` Flag (Switches Only)**
 
