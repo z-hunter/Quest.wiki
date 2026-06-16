@@ -125,6 +125,8 @@ Because the discovery of hidden objects represents actual gameplay progress, the
 In the Scanline Engine, _**Subscenes**_ provide a way to create detailed, close-up inspections of specific areas or objects (like looking inside a drawer, a computer terminal, or a tabletop). They function both as UI modal views and as structural nodes within the engine's semantic spatial hierarchy.
 Here is a comprehensive guide to understanding and configuring Subscenes.
 
+<img width="918" height="521" alt="subscene" src="https://github.com/user-attachments/assets/4e62432b-5073-4e90-b782-278012773882" />
+
 ### 1. Activating Close-Up Modal Views
 
 A Subscene is a trigger component that overlays a zoomed-in perspective of specific objects over the main gameplay scene.
