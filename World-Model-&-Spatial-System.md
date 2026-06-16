@@ -139,6 +139,7 @@ A Subscene is a trigger component that overlays a zoomed-in perspective of speci
 ### 2. Managing Virtual Spatial Nodes and Nesting
 
 Subscenes act as **virtual spatial nodes** within the engine's raw spatial hierarchy. This means you can nest objects or even other Subscenes inside them.
+> Note: Nested subscenes haven't been tested yet, and their functionality is actually questionable.
 
 **Direct vs. Indirect Nesting & Activation Depth**
 When a Subscene is activated, the engine only enables objects that are directly (first-level) nested inside it.
@@ -148,7 +149,7 @@ When a Subscene is activated, the engine only enables objects that are directly 
 
 > Note: While the legacy `targetGroupId` method for activating objects is supported, the spatial hierarchy is now the engine's single source of truth for Subscene contents.
 
-3. Parser Visibility and Actionability
+### 3. Parser Visibility and Actionability
 
 The text parser handles objects inside Subscenes with a strict distinction between **visibility** (semantic knowledge) and **actionability** (physical access).
 
