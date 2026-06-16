@@ -19,7 +19,7 @@ Welcome to the Scanline wiki!
 * [Raw vs. Semantic Spatial Projection](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#raw-vs-semantic-spatial-projection): Understanding the difference between strict geometric object placement and the text-facing semantic model.
 *  [Anchor-Relative Rules](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#3-the-anchor-relative-rule): How the engine evaluates spatial relations (in, on, under, behind) relative to titled semantic anchors while collapsing untitled technical nodes.
 * [Containers & Storage](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#4-visibility-storage-and-near): Rules for explicitly defining storage using Inventory and Surface components, and why the near relation is restricted.
-* [Visibility & Actionability](Visibility & Actionability): Managing access through Blocker components, closed Switch objects, and discovering lookable/examinable hidden items.
+* [Visibility & Actionability](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#visibility--actionability-managing-access-and-hidden-items): Managing access through Blocker components, closed Switch objects, and discovering lookable/examinable hidden items.
 * [Subscenes](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#subscenes-activating-close-up-modal-views-virtual-spatial-nodes-and-item-scaling): Activating close-up modal views, managing virtual spatial nodes, and handling subscene-specific item scaling.
 
 ## 3. Entities & Component System
