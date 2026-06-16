@@ -71,59 +71,36 @@ A `Switch` acts exactly like a` Blocker`, but its state can be toggled between c
 **Configuring Barriers (`transparent` and `blockedRelation`)**
 Both `Blocker` and `Switch` components rely on two main properties to determine how they restrict access:
 
- * blockedRelation: Specifies which [spatial relation]() is being blocked (`in`, `on`, `under`, `behind`, or `none`). For instance, a desk drawer might block in, while a heavy rug might block under. 
- * transparent: Determines whether the player can still see the blocked objects.
- * Opaque (transparent: false): The blocked descendants are completely hidden from the semantic world model and are inaccessible
+ * `blockedRelation`: Specifies which [spatial relation](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#1-raw-spatial-hierarchy-the-geometric-truth) is being blocked (`in`, `on`, `under`, `behind`, or `none`). For instance, a desk drawer might block in, while a heavy rug might block under. 
+ * `transparent`: Determines whether the player can still see the blocked objects.
+   - Opaque (`transparent: false`): The blocked descendants are completely hidden from the semantic world model and are inaccessible.
+   - Transparent (`transparent: true`): The blocked descendants remain visible for `LOOK` commands, but are excluded from actionability scopes (they cannot be taken, examined, used, or opened). The parser will respond acknowledging the object's presence but stating it cannot be interacted with.
 
-.
-Transparent (transparent: true): The blocked descendants remain visible for LOOK commands, but are excluded from actionability scopes (they cannot be taken, examined, used, or opened)
-. The parser will respond acknowledging the object's presence but stating it cannot be interacted with
+**The `clearlyOpenable` Flag (Switches Only)**
+For closed, transparent containers, the engine needs to know how to phrase the rejection when a player tries to interact with the contents. The `clearlyOpenable` flag handles this:
 
-        .
+ * If `true`, the engine explicitly states the container is closed (e.g., "_The drawer is closed._" or "_You can't reach that while it is inside something closed_.").
+ * If `false`, the engine gives a more generic rejection (e.g., "_You can't reach it_.").
 
-The clearlyOpenable Flag (Switches Only)
-For closed, transparent containers, the engine needs to know how to phrase the rejection when a player tries to interact with the contents. The clearlyOpenable flag handles this
-:
+### 2. Discovering Hidden Items (lookable and examinable)
+Sometimes you want an object to be completely absent from the parser's world model until the player actively discovers it. Titled objects feature a hidden semantic field that manages this discovery process.
+Directly typing `LOOK <hidden object>` or `EXAMINE <hidden object>` before it is discovered will result in a "not found" response, preventing players from blindly guessing an object's existence. The object must be revealed through its spatial _**anchor**_ (the visible parent object it relates to).
 
-    If true, the engine explicitly states the container is closed (e.g., "The drawer is closed." or "You can't reach that while it is inside something closed.")
+`hidden: "lookable"`
+A lookable object remains invisible until the player explicitly looks at the spatial area where it is hidden.
 
-.
-If false, the engine gives a more generic rejection (e.g., "You can't reach it.")
+ * **How to reveal**: The player must perform a relation-aware look on the anchor object (e.g., `LOOK UNDER DESK`), or reveal the object via the mouse title reveal.
+ * **Messaging**: Upon the first successful discovery, the engine uses a special discovery phrasing (e.g., "_Under the desk you discover: a key._"). Once revealed, it becomes a standard visible object for the remainder of the runtime session and subsequent checks will simply say "_you see ...".
 
-    .
+`hidden: "examinable"`
+An examinable object requires closer inspection and will not be revealed by a simple `LOOK` command.
 
-2. Discovering Hidden Items (lookable and examinable)
-Sometimes you want an object to be completely absent from the parser's world model until the player actively discovers it. Titled objects feature a hidden semantic field that manages this discovery process
-.
-Directly typing LOOK <hidden object> or EXAMINE <hidden object> before it is discovered will result in a "not found" response, preventing players from blindly guessing an object's existence
-. The object must be revealed through its spatial anchor (the visible parent object it relates to)
-.
-hidden: "lookable"
-A lookable object remains invisible until the player explicitly looks at the spatial area where it is hidden
-.
+* **How to reveal**: The player must successfully `EXAMINE` the visible spatial anchor that holds the object. For example, if "audio cables" are hidden behind a "boombox" with the examinable property, the player must `EXAMINE BOOMBOX` to find them.
 
-    How to reveal: The player must perform a relation-aware look on the anchor object (e.g., LOOK UNDER DESK), or reveal the object via the mouse title reveal
+**First-Level Semantic Reveal Rule**
+When revealing spatial contents via `LOOK` or `EXAMINE`, the engine only reveals and describes **first-level direct titled children**. If an anchor contains a titled box, and inside that box is a hidden key, examining the anchor will only reveal the box. Grandchildren or deeply nested hidden items must be discovered by inspecting their immediate titled parent.
 
-.
-Messaging: Upon the first successful discovery, the engine uses a special discovery phrasing (e.g., "Under the desk you discover: a key.")
-. Once revealed, it becomes a standard visible object for the remainder of the runtime session and subsequent checks will simply say "you see"
+**Save/Load Persistence**
+Because the discovery of hidden objects represents actual gameplay progress, the `revealedHiddenEntities` state is tracked as runtime progress and will be serialized with the game-state save files, rather than being part of the static scene authoring data.
 
-    .
 
-hidden: "examinable"
-An examinable object requires closer inspection and will not be revealed by a simple LOOK command
-.
-
-    How to reveal: The player must successfully EXAMINE the visible spatial anchor that holds the object
-
-. For example, if "audio cables" are hidden behind a "boombox" with the examinable property, the player must EXAMINE BOOMBOX to find them
-
-    .
-
-First-Level Semantic Reveal Rule
-When revealing spatial contents via LOOK or EXAMINE, the engine only reveals and describes first-level direct titled children
-. If an anchor contains a titled box, and inside that box is a hidden key, examining the anchor will only reveal the box. Grandchildren or deeply nested hidden items must be discovered by inspecting their immediate titled parent
-.
-Save/Load Persistence
-Because the discovery of hidden objects represents actual gameplay progress, the revealedHiddenEntities state is tracked as runtime progress and will be serialized with the game-state save files, rather than being part of the static scene authoring data
-.
