@@ -3,38 +3,31 @@ What the player actually _**sees**_ and interacts with at the level of Point-n-C
 
 <img width="900" height="566" alt="3layers" src="https://github.com/user-attachments/assets/edaec542-31ef-4d58-a85e-ee80e1552fe7" />
 
-## Raw vs. Semantic Spatial Projection
+## 1. Raw Spatial Hierarchy (The Logical-Spatial Model)
+The Raw Spatial Hierarchy defines the logical-spatial relationships of objects in the scene, which serves as the foundation for the language layer (the spatial model). Every scene object can have an optional spatial placement defined by two properties:
 
-_**Spatial topology**_ serves two different masters: the rendering geometry and the text parser. To handle this without compromising either, the engine maintains _**two**_ distinct but related models: the Raw Spatial Hierarchy and the Semantic Spatial Projection .
-Understanding the difference between these two layers is critical for designing scenes, containers, and puzzles that respond naturally to player commands.
-
-### 1. Raw Spatial Hierarchy (The Geometric Truth)
-
-The Raw Spatial Hierarchy represents the strict physical structure and geometric placement of objects in the scene.
-Every scene object can have an optional spatial placement defined by two properties:
-
-*   `parentNodeId`: Points to the parent object.
-*   ` relation`: Describes the spatial relationship to the parent.
+* `parentNodeId`: Points to the parent object.
+* `relation`: Describes the spatial relationship to the parent.
 
 <img width="457" height="158" alt="spatial" src="https://github.com/user-attachments/assets/ddaa91cc-ecfe-4997-87cf-f92d2d76eaab" />
 
 The engine supports five raw spatial relations: `in` (inside), `on` (on top of), `under` (beneath), `behind`, and `near` (proximity).
-This raw hierarchy is used by the Scene Editor for visual grouping, calculating relative coordinates, and managing point-and-click logic. However, the text parser does not use this raw tree directly. Relying purely on raw geometry would expose ugly implementation details to the player, forcing them to interact with invisible technical nodes like desk_surface or under-chair-slot.
+Crucially, the raw spatial hierarchy does not dictate what the player actually sees on the screen. The visual rendering of an object is strictly determined by its X/Y coordinates and properties like `Layer` and `Parallax`. For example, a book might have a `parentNodeId` pointing to a "Cabinet" with the spatial relation `in`. To the text parser, this book is logically inside the cabinet. However, technically, if the book's X/Y coordinates are set to the other side of the level, the game will render it floating in mid-air far away from the cabinet.
+This disconnect is exactly why Containers (Surface and Inventory components) were invented. Containers bridge the gap between logical relationships and visual correctness, allowing Actors to place items securely on, under, in, or behind objects (see bellow).
 
-### 2. Semantic Spatial Projection (The Text-Facing Model)
-To provide a natural language experience, the engine dynamically calculates a _Semantic Spatial Projection_ via a read-only system called the `SceneTextLayer`. This is the world model that the text parser, LLM Game Master, and player actually interact with.
-The projection works by filtering the raw hierarchy using _Semantic Anchors_:
+## 2. Semantic Spatial Projection (The Text-Facing Model)
 
-* **Titled Objects**: Any object with a `Title` text asset is considered semantically meaningful and becomes a Semantic Anchor.
-* **Technical Nodes**: Objects without a `Title` are considered technical or geometric nodes.
-* **Collapsing**: The SceneTextLayer collapses untitled technical nodes in the text model. If an untitled object has titled descendants, those descendants are projected upward and visually attached to the nearest titled ancestor.
+Because we use invisible technical nodes (like a specific `Surface` assigned to a desk) to make objects look correct on the screen, relying purely on raw geometry would expose ugly implementation details to the player. We don't want players forced to type commands for an invisible `desk_surface`.
+To provide a natural language experience, the engine dynamically calculates a **Semantic Spatial Projection** via a read-only system called the `SceneTextLayer`. This is the world model that the text parser, LLM Game Master, and player actually interact with. The projection works by filtering the raw hierarchy using **Semantic Anchors**:
+ * **Titled Objects**: Any object with a `Title` text asset is considered semantically meaningful and becomes a Semantic Anchor.
+ * **Technical Nodes**: Objects without a `Title` are considered technical or geometric nodes.
+ * **Collapsing**: The `SceneTextLayer` collapses untitled technical nodes in the text model. If an untitled object has titled descendants, those descendants are projected upward and visually attached to the nearest titled ancestor.
 
 <img width="1420" height="311" alt="spatial_1" src="https://github.com/user-attachments/assets/cf840de3-c394-4842-a5b0-bf8ff88e86fe" />
 
-
 **Example**: Imagine a desk (Titled: "Desk") containing a technical surface (Untitled), which in turn holds a key (Titled: "Key").
-*   _Raw Truth_: Key is `on` -> Technical Surface is `in` -> Desk.
-*   _Semantic Projection_: The parser ignores the technical surface. To the player, the Key is simply `in` the Desk.
+ * _Raw Truth_: Key is on -> Technical Surface is in -> Desk.
+ * _Semantic Projection_: The parser ignores the technical surface. To the player, the Key is simply in the Desk.
 
 If the technical surface contained a titled "Drawer", the Drawer would become a new Semantic Anchor, and the Key would be described relative to the Drawer instead of the Desk.
 
