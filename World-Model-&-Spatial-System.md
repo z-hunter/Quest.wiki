@@ -1,7 +1,7 @@
 In the Scanline Engine, the scene object hierarchy serves two distinct purposes: visual rendering (geometry) and the text parser. To avoid compromising either system, the engine uses two separate but closely related models: the Raw Spatial Hierarchy and the Semantic Spatial Projection. 
 What the player actually _**sees**_ and interacts with at the level of Point-n-Click and text commands is a synthesis of these two different worlds.
 
-<img width="900" height="566" alt="3layers" src="https://github.com/user-attachments/assets/8d191164-a28c-49df-b708-e0ce5fc9d734" />
+<img width="900" height="566" alt="3layers" src="https://github.com/user-attachments/assets/edaec542-31ef-4d58-a85e-ee80e1552fe7" />
 
 ## Raw vs. Semantic Spatial Projection
 
