@@ -17,11 +17,11 @@ From an Object-Oriented Programming (OOP) perspective, all elements in a scene i
 The class structure is organized as follows:
 
  * SceneObject
-   - PolygonObject
-       * Walkbox
-         -  Triggerbox
-       * QuadObject
-       * Entity (Standard Static object)
+     * PolygonObject
+         - Walkbox
+             * Triggerbox
+     * QuadObject
+     * Entity (Standard Static object)
          -  Actor
 
 3. Types of Scene Objects
