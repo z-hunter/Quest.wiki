@@ -58,11 +58,11 @@ All SceneObject instances share a core set of properties that govern their exist
 * **GroupID**: A unique tag starting with a `#` (e.g., `#lights`, `#furniture`). Objects can belong to multiple groups, allowing developers to manipulate them collectively (e.g., turning off all `#lights` at once).
 * **Disabled**: A boolean flag. If true, the object is completely turned off—it is neither rendered nor able to react to any events.
 * **Locked**: A boolean flag used purely in the editor. Locked objects cannot be selected or moved by clicking on the canvas in the editor, protecting backgrounds and large elements from accidental edits.
-* **Colliders* (Width/Height): Present on `Static` and `Actor` objects. It defines a rectangular collision bounding box. If an object has a collider size greater than 0, it acts as a physical obstacle for moving Actors and interacts with WalkBox boundaries. Objects with a 0-size collider are "ghosts" and can be walked through.
-* **Parallax*: Controls how fast an object moves relative to the camera.
+* **Colliders** (Width/Height): Present on `Static` and `Actor` objects. It defines a rectangular collision bounding box. If an object has a collider size greater than 0, it acts as a physical obstacle for moving Actors and interacts with WalkBox boundaries. Objects with a 0-size collider are "ghosts" and can be walked through.
+* **Parallax**: Controls how fast an object moves relative to the camera.
     - 1.0 moves normally with the camera.
     - < 1.0 moves slower (used for distant backgrounds).
-    - > 1.0 moves faster (used for foreground elements passing close to the screen).
+    - \> 1.0 moves faster (used for foreground elements passing close to the screen).
 Parallax heavily influences both Z-sorting and 3D audio spatialization depth.
-* **Layer*: Controls the Z-sorting (draw order) for objects that share the same parallax. Objects with a higher layer are drawn in front of those with a lower layer.
+* **Layer**: Controls the Z-sorting (draw order) for objects that share the same parallax. Objects with a higher layer are drawn in front of those with a lower layer.
 * **Visual Effects**: Objects natively support **Opacity** (0.0 to 1.0), **Blend Mode** (e.g., `multiply`, `screen`), and a pixel **Blur** filter.
