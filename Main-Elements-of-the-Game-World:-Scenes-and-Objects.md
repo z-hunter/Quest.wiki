@@ -19,11 +19,11 @@ The class structure is organized as follows:
 
  * `SceneObject`
      * `PolygonObject`
-         -` Walkbox`
+         * ` Walkbox`
              * `Triggerbox`
      * `QuadObject`
-     * `Entity` (Standard Static object)
-         -  `Actor`
+     * `Entity` (standard Static object)
+         *  `Actor`
 
 <img width="443" height="261" alt="scene2" src="https://github.com/user-attachments/assets/cc9e5282-5827-4f17-99ca-759ca5885004" />
 
