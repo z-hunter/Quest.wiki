@@ -15,6 +15,10 @@ Welcome to the Scanline wiki!
 [Codebase Map](https://github.com/z-hunter/Quest/wiki/Codebase-Map): A high-level guide to the src/ directory, covering mechanics, systems, scene, and core.
 
 ##  1. [Main Elements of the Game World: Scenes and Objects](https://github.com/z-hunter/Quest/wiki/Main-Elements-of-the-Game-World:-Scenes-and-Objects)
+* Scenes,  Scene Object Hierarchy
+* Types of Scene Objects: Static, Actor, Quad, Triggerbox, Walkbox
+* Common Object Properties
+
 
 ## 2. [World Model & Spatial System](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System) 
 
