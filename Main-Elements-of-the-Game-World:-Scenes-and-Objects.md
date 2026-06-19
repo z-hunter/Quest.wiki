@@ -3,7 +3,7 @@ Here is a comprehensive overview of how scenes and their objects are constructed
 
 ## 1. Scenes
 
-A Scene is an individual location in the game world, containing the player character, NPCs, and interactive or decorative elements. A scene can occupy a single physical screen or be much larger, requiring the camera to scroll.
+A **Scene** is an individual location in the game world, containing the player character, NPCs, and interactive or decorative elements. A scene can occupy a single physical screen or be much larger, requiring the camera to scroll.
 
 **Key Scene Properties:**
 
@@ -11,6 +11,7 @@ A Scene is an individual location in the game world, containing the player chara
  * **Correctional Scale**: An editor-only normalization tool. Modifying this value scales the entire authored scene (including locked objects and polygons) around a shared center, preserving the relative layout of all items.
  * **Camera & Viewport**: The scene controls the camera's X/Y coordinates and zoom level. The camera has a default zoom (applied upon loading) and a current dynamic zoom. It supports automatic centering on the player character, enabling smooth scrolling when the player approaches the edge of the screen.
 
+<img width="470" height="265" alt="scene1" src="https://github.com/user-attachments/assets/03c480b6-4683-4ea8-81b5-abddda30b204" />
 
 ## 2. Scene Object Hierarchy
 From an Object-Oriented Programming (OOP) perspective, all elements in a scene inherit from the base `SceneObject` class.
@@ -23,6 +24,8 @@ The class structure is organized as follows:
      * `QuadObject`
      * `Entity` (Standard Static object)
          -  `Actor`
+
+<img width="443" height="261" alt="scene2" src="https://github.com/user-attachments/assets/cc9e5282-5827-4f17-99ca-759ca5885004" />
 
 ## 3. Types of Scene Objects
 
@@ -47,10 +50,14 @@ A Quad is a four-vertex polygon.
 * **Features**: Every single vertex of a Quad has its own independent X, Y, and Parallax (P) coordinates, allowing it to deform correctly as the camera moves, perfectly imitating 3D perspective.
 Quads can also be rendered in a **Retro-Grid** Mode, displaying 80s-style wireframe grids alongside or instead of a fill color. Retro Grid can also act as a grid for objects to be snapped to.
 
+<img width="472" height="233" alt="scene3" src="https://github.com/user-attachments/assets/0183091f-abe4-4fe8-93e5-3d20fbd2efe3" />
+
 ### 3.4 Polygon Objects (Invisible Logic Zones)
 These are invisible, closed polygonal areas that dictate game logic and movement.
  * **WalkBox**: Defines the "navigation mesh" where Actors are allowed to walk. Multiple WalkBoxes interact via modes: `add`, `subtract` (cuts holes in the walkable area), and `invert`.
  * **TriggerBox**: Defines an area that activates events, scripts, or story logic when an Actor overlaps with it. For instance, stepping into a TriggerBox can transition the player to a new scene, trigger an NPC dialogue, or open a subscene.
+
+<img width="446" height="233" alt="scene4" src="https://github.com/user-attachments/assets/1d5bf0c2-48b7-49cd-9afd-b852ecc862a4" />
 
 ## 4. Common Object Properties
 All SceneObject instances share a core set of properties that govern their existence in the game world:
