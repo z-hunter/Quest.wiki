@@ -50,7 +50,7 @@ A Quad is a four-vertex polygon.
 * **Features**: Every single vertex of a Quad has its own independent X, Y, and Parallax (P) coordinates, allowing it to deform correctly as the camera moves, perfectly imitating 3D perspective.
 Quads can also be rendered in a **Retro-Grid** Mode, displaying 80s-style wireframe grids alongside or instead of a fill color. Retro Grid can also act as a grid for objects to be snapped to.
 
-<img width="472" height="233" alt="scene3" src="https://github.com/user-attachments/assets/0183091f-abe4-4fe8-93e5-3d20fbd2efe3" />
+<img width="470" height="231" alt="scene3" src="https://github.com/user-attachments/assets/a88636cf-402a-4098-95f4-b5050ffedf16" />
 
 ### 3.4 Polygon Objects (Invisible Logic Zones)
 These are invisible, closed polygonal areas that dictate game logic and movement.
