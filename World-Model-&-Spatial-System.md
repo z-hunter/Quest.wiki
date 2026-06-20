@@ -13,7 +13,7 @@ The Raw Spatial Hierarchy defines the logical-spatial relationships of objects i
 
 The engine supports five raw spatial relations: `in` (inside), `on` (on top of), `under` (beneath), `behind`, and `near` (proximity).
 Crucially, the raw spatial hierarchy does not dictate what the player actually sees on the screen. The visual rendering of an object is strictly determined by its X/Y coordinates and properties like `Layer` and `Parallax`. For example, a book might have a `parentNodeId` pointing to a "Cabinet" with the spatial relation `in`. To the text parser, this book is logically inside the cabinet. However, technically, if the book's X/Y coordinates are set to the other side of the level, the game will render it floating in mid-air far away from the cabinet.
-This disconnect is exactly why Containers (Surface and Inventory components) were invented. Containers bridge the gap between logical relationships and visual correctness, allowing Actors to place items securely on, under, in, or behind objects (see bellow).
+This disconnect is exactly why Containers (`Surface` and `Inventory` components) were invented. Containers bridge the gap between logical relationships and visual correctness, allowing Actors to place items securely on, under, in, or behind objects (see bellow).
 
 ## 2. Semantic Spatial Projection (The Text-Facing Model)
 
