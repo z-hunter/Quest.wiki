@@ -3,7 +3,7 @@ Here is a comprehensive overview of how scenes and their objects are constructed
 
 ## 1. Scenes
 
-A **Scene** is an individual location in the game world, containing the player character, NPCs, and interactive or decorative elements. A scene can occupy a single physical screen or be much larger, requiring the camera to scroll.
+A **Scene** is an individual location in the game world, containing the player character, NPCs, and interactive or decorative elements. A scene can occupy a single physical screen or be much larger, requiring the camera to scroll and/or zoom.
 
 **Key Scene Properties:**
 
