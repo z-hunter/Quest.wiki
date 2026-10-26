@@ -43,14 +43,20 @@ An Actor is an extension of the `Static` object.
 * **Purpose**: Used for the player character, NPCs, and complex animated objects.
 * **Features**: Actors possess a **Direction** (`up`, `down`, `left`, `right`) and a **Visual State** (e.g., `idle`, `walk`, `talk`, etc).
 Based on their current state and direction, they automatically play the corresponding animation set. 
+
+<img width="1448" height="1086" alt="Неоновая схема робота и визуальных состояний" src="https://github.com/user-attachments/assets/7470cc75-67a4-45c4-9e91-0561e676b983" />
+
+
 Shown below is a typical Actor properties panel in the editor (to save space, the vertical panel has been split here into two parts, placed side by side):
 
 <img width="597" height="408" alt="actor" src="https://github.com/user-attachments/assets/a6fa1c03-120c-431e-b165-8d62fe553f44" />
 
 In this case, an Actor has two sets of animations corresponding to its two possible visual states: idle and walking. Since Actors have a specific orientation (direction), each set can contain up to 4 sprites (including animated ones)—one for each of the 4 possible directions. If a sprite for the left or right direction is not specified, the system will automatically use a mirrored version of the sprite from the opposite direction.
 
-Unlike Static objects, Actors are designed to move across the scene, utilize [A* pathfinding ](https://en.wikipedia.org/wiki/A*_search_algorithm) to navigate the scene. They possess properties such as movement speed and animation speed for this purpose. "Idle" and "Walk" are standard states used during an Actor's movement: the state automatically switches to "Walk" when the Actor moves, and to "Idle" when it stops.
+Unlike Static objects, Actors are designed to move, utilize [A* pathfinding ](https://en.wikipedia.org/wiki/A*_search_algorithm) to navigate the scene. They possess properties such as movement speed and animation speed for this purpose. "Idle" and "Walk" are standard states used during an Actor's movement: the state automatically switches to "Walk" when the Actor moves, and to "Idle" when it stops.
+
 Furthermore, the system automatically selects the sprite from the current state's animation set that matches the Actor's current orientation and assigns it to the Actor's "Sprite" property.
+
 In addition to the standard states used by the "WalkTo" method, an Actor can have any number of custom visual states, which can be triggered and switched between using custom scripts.
 
 > _Editor Quirk_: In the scene editor UI, `Actor` acts as a component marker. Adding the `Actor` component to a `Static` object instantly converts it into an `Actor`; removing it safely strips Actor-only properties (like movement speed and animation sets) and reverts it back to a `Static` object.
@@ -58,9 +64,9 @@ In addition to the standard states used by the "WalkTo" method, an Actor can hav
 ### 3.3 Quad (QuadObject)
 
 A Quad is a four-vertex polygon.
-* **Purpose**: Used to create 2.5D perspective surfaces (like floors and walls), cast dynamic shadows, and render retro-style light beams.
+* **Purpose**: Used to create 2.5D perspective surfaces (like floors and walls), cast dynamic shadows, render light beams and effects like fog or glow.
 * **Features**: Every single vertex of a Quad has its own independent X, Y, and Parallax (P) coordinates, allowing it to deform correctly as the camera moves, perfectly imitating 3D perspective.
-Quads can also be rendered in a **Retro-Grid** Mode, displaying 80s-style wireframe grids alongside or instead of a fill color. Retro Grid can also act as a grid for objects to be snapped to.
+Quads can also be rendered in a **Grid** Mode, displaying 80s-style wireframe grids alongside or instead of a fill color. Grid can also act for objects to be snapped to.
 
 <img width="470" height="231" alt="scene3" src="https://github.com/user-attachments/assets/a88636cf-402a-4098-95f4-b5050ffedf16" />
 
