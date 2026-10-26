@@ -28,7 +28,7 @@ Welcome to the Scanline wiki!
 * [Visibility & Actionability](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#visibility--actionability-managing-access-and-hidden-items): Managing access through Blocker components, closed Switch objects, and discovering lookable/examinable hidden items.
 * [Subscenes](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#subscenes-activating-close-up-modal-views-virtual-spatial-nodes-and-item-scaling): Activating close-up modal views, managing virtual spatial nodes, and handling subscene-specific item scaling.
 
-## 3. [Entities & Component System](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System)
+## 3. [Component System](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System)
 * [Core Components Overview](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#core-components-overview)
 * [Shadow Component (Shadow)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#1-shadow-component-shadow)
 * [Transition Components (Exit & Entry)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#2-transition-components-exit--entry)
@@ -40,22 +40,17 @@ Welcome to the Scanline wiki!
 * [Scene Correctional Scale (scene.correctionalScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#1-scene-correctional-scale-scenecorrectionalscale)
 * [Portable / Reference Scale (entity.scale / refScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#2-portable--reference-scale-entityscale--refscale)
 
-## 4. Text Parser & UI
+## 4. [Text Parser](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets)
+* [Introduction to the Text Parser](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#introduction-to-the-text-parser)
+* [The 3-Stage Parser Cascade](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#the-3-stage-parser-cascade)
+* [Parser Core Orchestrator](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#parser-core-orchestrator)
+* [Target & Scope Resolution](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#target--scope-resolution)
+* [Numbered Clarification Loops](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#numbered-clarification-loops)
+* [Dispatching to Shared Game API](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#dispatching-to-shared-game-api)
+* [Unified Parser DSL](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#unified-parser-dsl)
+* [Custom Command Assets](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#custom-command-assets)
+* [Schema Structure](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#schema-structure)
 
-    The 3-Stage Parser Cascade: How input flows sequentially through Regex (Stage 1.1) ➔ NLP.js (Stage 1.2) ➔ LLM Game Master (Stage 2)
-
-.
-Parser Core Orchestrator: Handling target resolution, resolving ambiguities through numbered clarification loops, and dispatching valid actions to the Game API
-.
-Unified Parser DSL: The declarative ParserPlannedAction format used to securely send linear execution plans to the engine without executing raw code
-.
-Custom Command Assets: Creating data-driven parser commands (like TELEPORT WITH) using JSON configurations
-.
-Text Assets & Lore: Configuring JSON text assets, injecting semanticTags and relationFacts, and handling multi-line descriptions
-.
-Console & Inventory UI: The closed/open state of the text console, multiline modal output, input history, and image-only inventory previews
-
-    .
 
 ## 5. Artificial Intelligence & NPCs
 
