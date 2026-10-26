@@ -40,16 +40,15 @@ The **Static** is the foundational visual object. It is represented by a rectang
 ### 3.2 Actor
 An Actor is an extension of the `Static` object.
 
+<img width="300" height="250" alt="Неоновая схема робота и визуальных состояний" src="https://github.com/user-attachments/assets/7470cc75-67a4-45c4-9e91-0561e676b983" />
+
 * **Purpose**: Used for the player character, NPCs, and complex animated objects.
 * **Features**: Actors possess a **Direction** (`up`, `down`, `left`, `right`) and a **Visual State** (e.g., `idle`, `walk`, `talk`, etc).
 Based on their current state and direction, they automatically play the corresponding animation set. 
 
-<img width="1448" height="1086" alt="Неоновая схема робота и визуальных состояний" src="https://github.com/user-attachments/assets/7470cc75-67a4-45c4-9e91-0561e676b983" />
-
-
 Shown below is a typical Actor properties panel in the editor (to save space, the vertical panel has been split here into two parts, placed side by side):
 
-<img width="597" height="408" alt="actor" src="https://github.com/user-attachments/assets/a6fa1c03-120c-431e-b165-8d62fe553f44" />
+<img width="450" height="300" alt="actor" src="https://github.com/user-attachments/assets/a6fa1c03-120c-431e-b165-8d62fe553f44" />
 
 In this case, an Actor has two sets of animations corresponding to its two possible visual states: idle and walking. Since Actors have a specific orientation (direction), each set can contain up to 4 sprites (including animated ones)—one for each of the 4 possible directions. If a sprite for the left or right direction is not specified, the system will automatically use a mirrored version of the sprite from the opposite direction.
 
