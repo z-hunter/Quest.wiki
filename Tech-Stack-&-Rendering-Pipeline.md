@@ -5,9 +5,9 @@ Here is an in-depth look at the technological foundation, the hybrid rendering p
 ## 1. Core Foundation: React, Vite, and TypeScript
 The engine utilizes a modern frontend toolchain to maintain a scalable and easily debuggable codebase:
 
-* TypeScript: Acts as the primary language for the entire engine and its scripting system. TypeScript is crucial for ensuring type safety across the complex spatial hierarchy, parser resolution, and component data structures.
-* Vite: Powers the build system and local development server. Vite's Hot Module Replacement (HMR) enables rapid iteration, which is particularly beneficial for the hot-reloadable TypeScript scripting system (src/scripts/) that applies gameplay logic changes instantly without requiring a page refresh.
-* React: While the game itself renders to an HTML5 Canvas, React is used extensively for the overarching user interface.
+* **TypeScript**: Acts as the primary language for the entire engine and its scripting system. TypeScript is crucial for ensuring type safety across the complex spatial hierarchy, parser resolution, and component data structures.
+* **Vite**: Powers the build system and local development server. Vite's Hot Module Replacement (HMR) enables rapid iteration, which is particularly beneficial for the hot-reloadable TypeScript scripting system (src/scripts/) that applies gameplay logic changes instantly without requiring a page refresh.
+* **React**: While the game itself renders to an HTML5 Canvas, React is used extensively for the overarching user interface.
  This includes the highly interactive Scene Editor and Sprite Editor overlays, as well as the high-resolution "open" text console. By using React and Zustand for immutable UI state management, the engine separates complex DOM updates from the mutable Game singleton and its main render loop.
 
 ## 2. Hybrid Rendering Pipeline
@@ -28,24 +28,12 @@ The rendering logic is isolated in SceneRenderer.ts, which acts as a stateless f
 
 ## 3. Entity-Component System (ECS) Architecture
 Scanline structures its game objects using a hybrid Object-Oriented and Entity-Component System approach.
-### Entity Class Hierarchy
-All objects in a scene derive from the base class SceneObject.
-
-**PolygonObject**: Invisible technical areas that define mechanics, including Walkbox (traversable navigation mesh) and Triggerbox (zones that execute scripts or scene transitions).
-**QuadObject**: Four-vertex polygons used to create 2.5D perspective surfaces (like floors and walls) with independent per-vertex parallax, shadowing, and retro-grid rendering.
-**Entity / Static**: The standard game object with a sprite, dimensions, coordinates, and layer data.
-**Actor**: Extends Entity to add pathfinding, movement speed, animation sets, directional sprites, and the ability to act as the player or an AI-driven NPC.
 
 ### The Component Model & Type Safety
 Rather than relying on deep inheritance trees for gameplay logic, objects attach functional Components. A major architectural refactor introduced strict type safety to this system: the components array utilizes a strict AnyComponent TypeScript union type instead of generic any[] arrays, drastically reducing runtime errors and malformed data.
 
-Standard components include:
-* Subscene: Creates modal "close-up" views of areas, activating specific child objects.
-* Switch / Blocker: Controls the visibility and semantic actionability of spatial children.
-* State: Exposes arbitrary scriptable properties (e.g., power: 'on') that automatically dispatch script events through the StateEventSystem upon mutation.
-* Inventory / Surface: Explicitly defines storage capacity and spatial rules for holding nested items.
-
-### The "Actor" Component Marker
-An interesting quirk of the Scanline ECS is how it handles the Actor class in the editor. To provide a smooth authoring experience, the editor treats "Actor" as a component marker.
-If a user attaches the Actor component to a standard Static entity, the editor safely transforms the base class into an Actor instance under the hood, instantly granting it directional sprites and animation sets without breaking the object's identity.
-Removing the Actor component prompts a destructive confirmation dialog, and if accepted, the engine strips away actor-only properties (like shadows, speeds, and animation states) and safely reverts the object back to a Static entity. Currently, this acts as a powerful editor conversion affordance while retaining the Actor extends Entity class hierarchy in the runtime code.
+## 4. Extensive use of in-game AI.
+The engine incorporates the following neural network modules:
+- **LLM**: Used for an advanced parser and NPC management. This system is modular and not tied to any specific provider; it supports both API-based providers and locally running models, with the ability to switch between them (requires a rebuild).
+- **NPL.js**: Used for recognizing simple parser commands. This is a small neural network that runs locally, directly within the browser.
+- **SLM* (ONX): A small, local neural network that acts as a "cerebellum" for NPCs. It is trained on the outputs of a LLM and can substitute for it during routine, frequently occurring operations.
