@@ -2,6 +2,7 @@ Welcome to the Scanline wiki!
 
 *** WORK IN PROGRESS ***
 
+<img width="2172" height="724" alt="Ретро-роботы в терминальной лаборатории" src="https://github.com/user-attachments/assets/ec63d8fa-4fd2-4fbe-ae89-7f5eb488047b" />
 
 ##  0. Introduction & Engine Architecture
 
