@@ -25,7 +25,7 @@ The class structure is organized as follows:
      * `Entity` (also known as Static object)
          *  `Actor`
      * 'Box3d'
-     * 'Folder' ()
+     * 'Folder' 
 
 <img width="443" height="261" alt="scene2" src="https://github.com/user-attachments/assets/cc9e5282-5827-4f17-99ca-759ca5885004" />
 
@@ -33,7 +33,7 @@ The class structure is organized as follows:
 
 ### 3.1 Static (Entity)
 
-The **Static** (or standard `Entity`) is the foundational visual object. It is represented by a rectangle with X/Y coordinates, dimensions (width/height), a fill color, and optionally a sprite or an animation.
+The **Static** is the foundational visual object. It is represented by a rectangle with X/Y coordinates, dimensions (width/height), a fill color, and optionally a sprite or an animation.
 * **Purpose**: Used for backgrounds, props, and any decorative or interactive items that do not move on their own.
 * **Features**: Sprites can be swapped dynamically at runtime via scripts.
 
