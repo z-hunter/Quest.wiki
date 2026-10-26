@@ -86,17 +86,19 @@ Proximity EQ & Crossfading: Implementing +6dB bass boosts at close ranges and tr
 
 ## 7. [Scripting System](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System)
 
-
-TypeScript & Hot-Reloading: Registering scripts in src/scripts/ and attaching them to in-game triggers
-
-.
-ScriptAPI Reference: Utilizing api.wait(), api.playSoundAttached(), api.getQuad(), and scene manipulation functions
-.
-Async Timing Limits: Understanding scene-bound execution and why native browser Promises or fetch() should be avoided during inactive scenes
-.
-Actor Navigation: Routing actor movement via actor.moveTo(x, y) and utilizing A* pathfinding responses (ActorMoveResult)
-
-    .
+[1: How to Create Your First Script](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#1-how-to-create-your-first-script)
+[1.1 Create the Script File](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#11-create-the-script-file)
+[1.2 Attach the Script in the Editor](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#12-attach-the-script-in-the-editor)
+[1.3 Test the Script](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#13-test-the-script)
+[2: API Reference](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#2-api-reference)
+[2.1 QuadObject Methods](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#21-quadobject-methods)
+[2.2 Entity Properties (Common for all objects)](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#22-entity-properties-common-for-all-objects)
+[2.3 Actor Methods (Player & NPC)](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#23-actor-methods-player--npc)
+[3: Lifecycles, Scopes, and Async Timing](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#3-lifecycles-scopes-and-async-timing)
+[3.1 Pausing and Resuming](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#31-pausing-and-resuming)
+[3.2 Global Scripts](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#32-global-scripts)
+[3.3 Async/Await and Native Promises](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#33-asyncawait-and-native-promises)
+[4: Debugging & Undo](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System#4-debugging--undo)
 
 ## 8. Editor Tools & Testing
 
