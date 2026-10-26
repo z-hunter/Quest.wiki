@@ -29,25 +29,16 @@ Welcome to the Scanline wiki!
 * [Subscenes](https://github.com/z-hunter/Quest/wiki/World-Model-&-Spatial-System#subscenes-activating-close-up-modal-views-virtual-spatial-nodes-and-item-scaling): Activating close-up modal views, managing virtual spatial nodes, and handling subscene-specific item scaling.
 
 ## 3. [Entities & Component System](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System)
-[Core Components Overview](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#core-components-overview)
-
-[1. Shadow Component (Shadow)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#1-shadow-component-shadow)
-
-[2. Transition Components (Exit & Entry)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#2-transition-components-exit--entry)
-
-[3. State Machine Component (Switch)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#3-state-machine-component-switch)
-
-[State Event System](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#state-event-system)
-
-[Mutation and Event Pipeline](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#mutation-and-event-pipeline)
-
-[Scene Load Dispatch](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#scene-load-dispatch)
-
-[Correctional vs. Portable Scale](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#correctional-vs-portable-scale)
-
-[1. Scene Correctional Scale (scene.correctionalScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#1-scene-correctional-scale-scenecorrectionalscale)
-
-[2. Portable / Reference Scale (entity.scale / refScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#2-portable--reference-scale-entityscale--refscale)
+* [Core Components Overview](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#core-components-overview)
+* [Shadow Component (Shadow)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#1-shadow-component-shadow)
+* [Transition Components (Exit & Entry)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#2-transition-components-exit--entry)
+* [State Machine Component (Switch)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#3-state-machine-component-switch)
+* [State Event System](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#state-event-system)
+* [Mutation and Event Pipeline](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#mutation-and-event-pipeline)
+* [Scene Load Dispatch](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#scene-load-dispatch)
+* [Correctional vs. Portable Scale](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#correctional-vs-portable-scale)
+* [Scene Correctional Scale (scene.correctionalScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#1-scene-correctional-scale-scenecorrectionalscale)
+* [Portable / Reference Scale (entity.scale / refScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#2-portable--reference-scale-entityscale--refscale)
 
 ## 4. Text Parser & UI
 
