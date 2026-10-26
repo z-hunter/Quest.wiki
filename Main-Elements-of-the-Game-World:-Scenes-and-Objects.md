@@ -13,10 +13,8 @@ A **Scene** is an individual 2D location in the game world, containing the playe
 
 <img width="470" height="265" alt="scene1" src="https://github.com/user-attachments/assets/03c480b6-4683-4ea8-81b5-abddda30b204" />
 
-**SceneObject**: The abstract root class providing core properties inherited by all scene elements: unique 'id', logical 'groupID' (for tag-based batching like '#lights'), 'disabled' flag (removes entity from rendering, physics, and parser perception), 'locked' flag (editor-only interaction lock), and 'spatial' placement properties ('parentNodeId' and 'relation').
-
 ## 2. Scene Object Hierarchy
-From an Object-Oriented (OOP) perspective, all elements in a scene inherit from the base `SceneObject` class.
+From an Object-Oriented (OOP) perspective, all elements in a scene inherit from the base abstract `SceneObject` class.
 The class structure is organized as follows:
 
  * `SceneObject`
@@ -65,7 +63,7 @@ These are invisible, closed polygonal areas that dictate game logic and movement
 
 ### 3.5 Box3DObject: A 3D frustum container consisting of 8 vertices and 6 managed QuadObject child faces. Evaluates true 3D spatial transformations ($Z \to Y \to X$ rotation order and scaling) using a shared scene perspective projection.
 
-### 3.6 Folder: A logical organizational node in the scene hierarchy. When containing Box3DObject descendants, it acts as a Compound 3D group container that bakes transformations across all nested boxes.
+### 3.6 Folder: A logical organizational node in the scene hierarchy. When containing 'Box3DObject' descendants, it acts as a Compound 3D group container that bakes transformations across all nested boxes.
 
 
 ## 4. Common Object Properties
