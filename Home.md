@@ -84,9 +84,10 @@ Proximity EQ & Crossfading: Implementing +6dB bass boosts at close ranges and tr
 
     .
 
-## 7. Scripting System
+## 7. [Scripting System](https://github.com/z-hunter/Quest/wiki/7.-Scripting-System)
 
-    TypeScript & Hot-Reloading: Registering scripts in src/scripts/ and attaching them to in-game triggers
+
+TypeScript & Hot-Reloading: Registering scripts in src/scripts/ and attaching them to in-game triggers
 
 .
 ScriptAPI Reference: Utilizing api.wait(), api.playSoundAttached(), api.getQuad(), and scene manipulation functions
