@@ -32,6 +32,7 @@ The class structure is organized as follows:
 ## 3. Types of Scene Objects
 
 ### 3.1 Static (Entity)
+<img width="500" height="250" alt="Спрайтовая колонна_ сценическая схема" src="https://github.com/user-attachments/assets/afac6d61-a39e-4928-a207-f016e4cf7566" />
 
 The **Static** is the foundational visual object. It is represented by a rectangle with X/Y coordinates, dimensions (width/height), a fill color, and optionally a **sprite** which can also be animated.
 * **Purpose**: Used for backgrounds, props, and any decorative or simple interactive items that do not move on their own.
@@ -40,7 +41,8 @@ The **Static** is the foundational visual object. It is represented by a rectang
 ### 3.2 Actor
 An Actor is an extension of the `Static` object.
 
-<img width="300" height="250" alt="Неоновая схема робота и визуальных состояний" src="https://github.com/user-attachments/assets/7470cc75-67a4-45c4-9e91-0561e676b983" />
+<img width="600" height="250" alt="Ретро-справочник_ актёр и визуальные состояния" src="https://github.com/user-attachments/assets/9fcebac6-366d-4ff9-a49d-ddf75386a8de" />
+
 
 * **Purpose**: Used for the player character, NPCs, and complex animated objects.
 * **Features**: Actors possess a **Direction** (`up`, `down`, `left`, `right`) and a **Visual State** (e.g., `idle`, `walk`, `talk`, etc).
