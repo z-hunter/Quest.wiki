@@ -61,9 +61,11 @@ These are invisible, closed polygonal areas that dictate game logic and movement
 
 <img width="446" height="233" alt="scene4" src="https://github.com/user-attachments/assets/1d5bf0c2-48b7-49cd-9afd-b852ecc862a4" />
 
-### 3.5 Box3DObject: A 3D frustum container consisting of 8 vertices and 6 managed QuadObject child faces. Evaluates true 3D spatial transformations ($Z \to Y \to X$ rotation order and scaling) using a shared scene perspective projection.
+### 3.5 Box3DObject
+A 3D frustum container consisting of 8 vertices and 6 managed `QuadObject` child faces. Evaluates true 3D spatial transformations ($Z \to Y \to X$ rotation order and scaling) using a shared scene perspective projection.
 
-### 3.6 Folder: A logical organizational node in the scene hierarchy. When containing 'Box3DObject' descendants, it acts as a Compound 3D group container that bakes transformations across all nested boxes.
+### 3.6 Folder
+A logical organizational node in the scene hierarchy. When containing `Box3DObject` descendants, it acts as a Compound 3D group container that bakes transformations across all nested boxes.
 
 
 ## 4. Common Object Properties
