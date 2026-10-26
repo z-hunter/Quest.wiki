@@ -2,7 +2,7 @@ Welcome to the Scanline wiki!
 
 *** WORK IN PROGRESS ***
 
-<img width="2172" height="100" alt="Scanline Engine" src="https://github.com/user-attachments/assets/ec63d8fa-4fd2-4fbe-ae89-7f5eb488047b" />
+<img width="2172" height="300" alt="Scanline Engine" src="https://github.com/user-attachments/assets/ec63d8fa-4fd2-4fbe-ae89-7f5eb488047b" />
 
 ##  0. Introduction & Engine Architecture
 
