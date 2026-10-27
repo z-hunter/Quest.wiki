@@ -24,8 +24,8 @@ The class structure is organized as follows:
      * `QuadObject`
      * `Entity` (also known as Static object)
          *  `Actor`
-     * 'Box3d'
-     * 'Folder' 
+     * `Box3d`
+     * `Folder` 
 
 <img width="443" height="261" alt="scene2" src="https://github.com/user-attachments/assets/cc9e5282-5827-4f17-99ca-759ca5885004" />
 
@@ -89,7 +89,11 @@ A logical organizational node in the scene hierarchy. When containing `Box3DObje
 ## 4. Common Object Properties
 All SceneObject instances share a core set of properties that govern their existence in the game world:
 * **ID**: A unique string identifier used to reference the object in scripts, the parser, or for prefab loading. Scene IDs (and object/prefab IDs) can contain backslashes (`\`) to denote subfolders. For example, an ID of `home\room1` saves the scene as `room1.json` inside the `home` folder.
+
 * **GroupID**: A unique tag starting with a `#` (e.g., `#lights`, `#furniture`). Objects can belong to multiple groups, allowing developers to manipulate them collectively (e.g., turning off all `#lights` at once).
+<img width="580" height="280" alt="Неоновая схема группировки объектов" src="https://github.com/user-attachments/assets/f2f94663-9132-4976-b2f6-6d0ee35d1f47" />
+
+
 * **Disabled**: A boolean flag. If true, the object is completely turned off—it is neither rendered nor able to react to any events.
 * **Locked**: A boolean flag used purely in the editor. Locked objects cannot be selected or moved by clicking on the canvas in the editor, protecting backgrounds and large elements from accidental edits.
 * **Colliders** (Width/Height): Present on `Static` and `Actor` objects. It defines a rectangular collision bounding box. If an object has a collider size greater than 0, it acts as a physical obstacle for moving Actors and interacts with WalkBox boundaries. Objects with a 0-size collider are "ghosts" and can be walked through.
