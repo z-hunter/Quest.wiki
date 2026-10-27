@@ -36,6 +36,7 @@ The class structure is organized as follows:
 
 The **Static** is the foundational visual object. It is represented by a rectangle with X/Y coordinates, dimensions (width/height), a fill color, and optionally a **sprite** which can also be animated.
 * **Purpose**: Used for backgrounds, props, and any decorative or simple interactive items that do not move on their own.
+* If you attach an **"Item"** component (see [Component System](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System)) to a Static object, it becomes a pick-up item that players and NPCs can carry in their inventories, use, and place into containers.
 * **Features**: Sprites can be swapped dynamically at runtime via scripts.
 
 ### 3.2 Actor
