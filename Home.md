@@ -37,9 +37,7 @@ Welcome to the Scanline wiki!
 * [State Event System](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#state-event-system)
 * [Mutation and Event Pipeline](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#mutation-and-event-pipeline)
 * [Scene Load Dispatch](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#scene-load-dispatch)
-* [Correctional vs. Portable Scale](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#correctional-vs-portable-scale)
-* [Scene Correctional Scale (scene.correctionalScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#1-scene-correctional-scale-scenecorrectionalscale)
-* [Portable / Reference Scale (entity.scale / refScale)](https://github.com/z-hunter/Quest/wiki/3.-Entities-&-Component-System#2-portable--reference-scale-entityscale--refscale)
+
 
 ## 4. [Text Parser](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets)
 * [Introduction to the Text Parser](https://github.com/z-hunter/Quest/wiki/4.-Text-Parser-&-Text-Assets#introduction-to-the-text-parser)
