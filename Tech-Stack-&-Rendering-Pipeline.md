@@ -1,6 +1,4 @@
-The Scanline Engine is built upon a modern, robust web stack designed to ensure high performance and developer ergonomics while faithfully emulating the aesthetic of 1980s CRT monitors. It strictly decouples the game's internal state, semantic text models, and visual presentation.
-
-Here is an in-depth look at the technological foundation, the hybrid rendering pipeline, and the Entity-Component System (ECS) architecture.
+The Scanline Engine is built upon a modern, robust web stack designed to ensure high performance and developer ergonomics while (optionally) emulating the aesthetic of vintage CRT monitors. It strictly decouples the game's internal state, semantic text models, and visual presentation.
 
 ## 1. Core Foundation: React, Vite, and TypeScript
 The engine utilizes a modern frontend toolchain to maintain a scalable and easily debuggable codebase:
