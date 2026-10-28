@@ -101,5 +101,8 @@ All SceneObject instances share a core set of properties that govern their exist
     - < 1.0 moves slower (used for distant backgrounds).
     - \> 1.0 moves faster (used for foreground elements passing close to the screen).
 Parallax heavily influences both Z-sorting and 3D audio spatialization depth.
+<img width="252" height="156" alt="parallax" src="https://github.com/user-attachments/assets/51ca326b-83e1-48a7-a785-6ef4836db359" />
+
+
 * **Layer**: Controls the Z-sorting (draw order) for objects that share the same parallax. Objects with a higher layer are drawn in front of those with a lower layer.
 * **Visual Effects**: Objects natively support **Opacity** (0.0 to 1.0), **Blend Mode** (e.g., `multiply`, `screen`), and a pixel **Blur** filter.
