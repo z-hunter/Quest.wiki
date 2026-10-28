@@ -27,7 +27,6 @@ The class structure is organized as follows:
      * `Box3d`
      * `Folder` 
 
-<img width="443" height="261" alt="scene2" src="https://github.com/user-attachments/assets/cc9e5282-5827-4f17-99ca-759ca5885004" />
 
 ## 3. Types of Scene Objects
 
